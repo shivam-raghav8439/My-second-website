@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam Raghav | AI & ML Developer Portfolio</title>
+  <meta name="description" content="Shivam Raghav – B.Tech CSE (AI & ML) student at Galgotias University. Aspiring software developer skilled in Python, AI, ML and web development." />
+  <meta name="keywords" content="Shivam Raghav, Portfolio, AI, ML, Python Developer, Software Engineer, Galgotias University" />
+  <meta name="author" content="Shivam Raghav" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shivam Raghav | AI & ML Developer Portfolio" />
+  <meta property="og:description" content="Aspiring Software Developer passionate about AI, Machine Learning and Web Development." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ======================== LOADING SCREEN ======================== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">SR</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Initializing...</p>
+    </div>
+  </div>
+
+  <!-- ======================== CURSOR GLOW ======================== -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+  <div id="cursor-dot" class="cursor-dot"></div>
+
+  <!-- ======================== PARTICLES CANVAS ======================== -->
+  <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+  <!-- ======================== NAVBAR ======================== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" id="nav-logo-link">
+        <span class="logo-text">SR</span>
+        <span class="logo-glow"></span>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-nav-cta">Hire Me</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO SECTION ======================== -->
+  <section id="home" class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-container">
+      <!-- Left Content -->
+      <div class="hero-content" data-reveal>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Available for Internships & Projects</span>
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm<br />
+          <span class="gradient-text" id="hero-name">Shivam Raghav</span>
+        </h1>
+
+        <div class="hero-typewriter">
+          <span id="typewriter-text"></span><span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-desc">
+          I am passionate about AI, machine learning, software development and creating innovative
+          projects that solve real-world problems. I enjoy learning modern technologies and
+          continuously improving my development skills.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary" id="hero-view-projects">
+            <i class="fas fa-rocket"></i> View Projects
+          </a>
+          <a href="#" class="btn btn-secondary" id="hero-download-resume" download>
+            <i class="fas fa-download"></i> Download Resume
+          </a>
+          <a href="#contact" class="btn btn-ghost" id="hero-contact">
+            <i class="fas fa-envelope"></i> Contact Me
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Projects Built</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Tech Skills</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Curiosity</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Illustration -->
+      <div class="hero-visual" data-reveal data-delay="200">
+        <div class="visual-orb orb-1"></div>
+        <div class="visual-orb orb-2"></div>
+        <div class="hero-card-main">
+          <div class="dev-workspace">
+            <!-- Laptop frame -->
+            <div class="laptop">
+              <div class="laptop-screen">
+                <div class="code-editor">
+                  <div class="editor-topbar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="editor-title">main.py</span>
+                  </div>
+                  <div class="code-lines" id="code-lines">
+                    <div class="code-line"><span class="code-kw">import</span> <span class="code-mod">numpy</span> <span class="code-kw">as</span> np</div>
+                    <div class="code-line"><span class="code-kw">from</span> <span class="code-mod">sklearn</span> <span class="code-kw">import</span> model</div>
+                    <div class="code-line">&nbsp;</div>
+                    <div class="code-line"><span class="code-fn">def</span> <span class="code-name">predict</span>(data):</div>
+                    <div class="code-line">&nbsp;&nbsp;<span class="code-kw">return</span> model.<span class="code-fn">fit</span>(data)</div>
+                    <div class="code-line">&nbsp;</div>
+                    <div class="code-line"><span class="code-comment"># AI Model Training</span></div>
+                    <div class="code-line">accuracy = <span class="code-num">98.7</span>%</div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+              <div class="laptop-hinge"></div>
+            </div>
+
+            <!-- Floating Tech Icons -->
+            <div class="float-icon float-python" style="--delay:0s">
+              <i class="fab fa-python"></i>
+              <span>Python</span>
+            </div>
+            <div class="float-icon float-ai" style="--delay:0.3s">
+              <i class="fas fa-brain"></i>
+              <span>AI/ML</span>
+            </div>
+            <div class="float-icon float-web" style="--delay:0.6s">
+              <i class="fas fa-globe"></i>
+              <span>Web Dev</span>
+            </div>
+            <div class="float-icon float-git" style="--delay:0.9s">
+              <i class="fab fa-git-alt"></i>
+              <span>Git</span>
+            </div>
+
+            <!-- Neural Network Animation -->
+            <div class="neural-net" id="neural-net">
+              <canvas id="nn-canvas" width="140" height="120"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll to Explore</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT SECTION ======================== -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="section-label" data-reveal>About Me</div>
+      <h2 class="section-title" data-reveal>Crafting Tomorrow's <span class="gradient-text">Technology</span></h2>
+
+      <div class="about-grid">
+        <div class="about-text" data-reveal>
+          <p>
+            I am <strong>Shivam Raghav</strong>, currently pursuing <strong>B.Tech in Computer Science Engineering</strong>
+            with specialization in <strong>Artificial Intelligence and Machine Learning</strong> at Galgotias University.
+          </p>
+          <p>
+            I am exploring software development, AI technologies and web development while building
+            practical projects to improve my problem-solving skills. My goal is to become a proficient
+            software engineer who builds impactful products at the intersection of AI and software.
+          </p>
+          <div class="about-tags">
+            <span class="tag"><i class="fas fa-map-marker-alt"></i> Noida, UP, India</span>
+            <span class="tag"><i class="fas fa-university"></i> Galgotias University</span>
+            <span class="tag"><i class="fas fa-code-branch"></i> Open to Opportunities</span>
+          </div>
+        </div>
+
+        <div class="about-cards" data-reveal data-delay="150">
+          <div class="about-card" id="card-problem-solver">
+            <div class="about-card-icon"><i class="fas fa-puzzle-piece"></i></div>
+            <h3>Problem Solver</h3>
+            <p>Breaking complex challenges into elegant solutions through logical thinking.</p>
+          </div>
+          <div class="about-card" id="card-ai-enthusiast">
+            <div class="about-card-icon"><i class="fas fa-brain"></i></div>
+            <h3>AI Enthusiast</h3>
+            <p>Deeply fascinated by the possibilities of Artificial Intelligence and Machine Learning.</p>
+          </div>
+          <div class="about-card" id="card-python-learner">
+            <div class="about-card-icon"><i class="fab fa-python"></i></div>
+            <h3>Python Learner</h3>
+            <p>Building projects with Python to sharpen programming and data skills.</p>
+          </div>
+          <div class="about-card" id="card-future-swe">
+            <div class="about-card-icon"><i class="fas fa-rocket"></i></div>
+            <h3>Future Software Engineer</h3>
+            <p>Aspiring to craft world-class software that makes a real impact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SKILLS SECTION ======================== -->
+  <section id="skills" class="skills section">
+    <div class="container">
+      <div class="section-label" data-reveal>My Expertise</div>
+      <h2 class="section-title" data-reveal>Skills & <span class="gradient-text">Technologies</span></h2>
+
+      <div class="skills-grid">
+
+        <!-- Programming Languages -->
+        <div class="skill-group" data-reveal>
+          <div class="skill-group-header">
+            <i class="fas fa-code"></i>
+            <span>Programming</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-item" id="skill-python">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fab fa-python"></i></span>
+                <span class="skill-name">Python</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-item" id="skill-cpp">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-file-code"></i></span>
+                <span class="skill-name">C++</span>
+                <span class="skill-pct">70%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-item" id="skill-c">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-copyright"></i></span>
+                <span class="skill-name">C</span>
+                <span class="skill-pct">72%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+            </div>
+            <div class="skill-item" id="skill-java">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fab fa-java"></i></span>
+                <span class="skill-name">Java <span class="learning-badge">Learning</span></span>
+                <span class="skill-pct">40%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="40"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web Development -->
+        <div class="skill-group" data-reveal data-delay="100">
+          <div class="skill-group-header">
+            <i class="fas fa-globe"></i>
+            <span>Web Development</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-item" id="skill-html">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fab fa-html5"></i></span>
+                <span class="skill-name">HTML</span>
+                <span class="skill-pct">90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-item" id="skill-css">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fab fa-css3-alt"></i></span>
+                <span class="skill-name">CSS</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-item" id="skill-js">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fab fa-js"></i></span>
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-pct">70%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-item" id="skill-react">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fab fa-react"></i></span>
+                <span class="skill-name">React</span>
+                <span class="skill-pct">55%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="skill-group" data-reveal data-delay="200">
+          <div class="skill-group-header">
+            <i class="fas fa-database"></i>
+            <span>Database</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-item" id="skill-mysql">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-database"></i></span>
+                <span class="skill-name">MySQL</span>
+                <span class="skill-pct">65%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-item" id="skill-mongo">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-leaf"></i></span>
+                <span class="skill-name">MongoDB</span>
+                <span class="skill-pct">55%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI/ML -->
+        <div class="skill-group" data-reveal data-delay="300">
+          <div class="skill-group-header">
+            <i class="fas fa-brain"></i>
+            <span>AI / ML</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-item" id="skill-ml">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-robot"></i></span>
+                <span class="skill-name">Machine Learning</span>
+                <span class="skill-pct">70%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-item" id="skill-ai">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-brain"></i></span>
+                <span class="skill-name">Artificial Intelligence</span>
+                <span class="skill-pct">65%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-item" id="skill-da">
+              <div class="skill-info">
+                <span class="skill-icon"><i class="fas fa-chart-bar"></i></span>
+                <span class="skill-name">Data Analysis</span>
+                <span class="skill-pct">68%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="68"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Libraries & Tools -->
+        <div class="skill-group skill-group-wide" data-reveal data-delay="400">
+          <div class="skill-group-header">
+            <i class="fas fa-layer-group"></i>
+            <span>Libraries & Tools</span>
+          </div>
+          <div class="skill-pills">
+            <span class="skill-pill" id="pill-numpy"><i class="fas fa-square-root-alt"></i> NumPy</span>
+            <span class="skill-pill" id="pill-pandas"><i class="fas fa-table"></i> Pandas</span>
+            <span class="skill-pill" id="pill-sklearn"><i class="fas fa-cogs"></i> Scikit-Learn</span>
+            <span class="skill-pill" id="pill-git"><i class="fab fa-git-alt"></i> Git</span>
+            <span class="skill-pill" id="pill-github"><i class="fab fa-github"></i> GitHub</span>
+            <span class="skill-pill" id="pill-vscode"><i class="fas fa-code"></i> VS Code</span>
+            <span class="skill-pill" id="pill-jupyter"><i class="fas fa-book"></i> Jupyter</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROJECTS SECTION ======================== -->
+  <section id="projects" class="projects section">
+    <div class="container">
+      <div class="section-label" data-reveal>My Work</div>
+      <h2 class="section-title" data-reveal>Featured <span class="gradient-text">Projects</span></h2>
+      <p class="section-sub" data-reveal>Practical projects showcasing AI, ML and software development skills.</p>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 - Featured -->
+        <div class="project-card project-featured" data-reveal id="proj-job-analyzer">
+          <div class="project-tag-top">
+            <i class="fas fa-star"></i> High Impact Project
+          </div>
+          <div class="project-header">
+            <div class="project-icon-large">
+              <i class="fas fa-search-dollar"></i>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link" aria-label="GitHub" id="proj1-github"><i class="fab fa-github"></i></a>
+              <a href="#" class="proj-link" aria-label="Live Demo" id="proj1-demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">AI-Powered Job Description Analyzer</h3>
+          <p class="project-desc">
+            Paste a job description and the AI system analyzes missing skills, resume improvements,
+            important keywords and gives a match score between 0–100.
+          </p>
+          <div class="project-features">
+            <span class="feature-item"><i class="fas fa-check-circle"></i> Resume Analysis</span>
+            <span class="feature-item"><i class="fas fa-check-circle"></i> Skill Gap Detection</span>
+            <span class="feature-item"><i class="fas fa-check-circle"></i> Keyword Extraction</span>
+            <span class="feature-item"><i class="fas fa-check-circle"></i> AI Recommendations</span>
+            <span class="feature-item"><i class="fas fa-check-circle"></i> Match Score 0–100</span>
+          </div>
+          <div class="project-tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">NLP</span>
+            <span class="tech-tag">Scikit-Learn</span>
+            <span class="tech-tag">AI/ML</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" data-reveal data-delay="100" id="proj-spam">
+          <div class="project-header">
+            <div class="project-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link" aria-label="GitHub" id="proj2-github"><i class="fab fa-github"></i></a>
+              <a href="#" class="proj-link" aria-label="Live Demo" id="proj2-demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Spam Email Classifier</h3>
+          <p class="project-desc">
+            Machine learning model that predicts whether an email or message is spam or not,
+            using NLP techniques and classification algorithms.
+          </p>
+          <div class="project-tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Scikit-Learn</span>
+            <span class="tech-tag">NLP</span>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" data-reveal data-delay="200" id="proj-library">
+          <div class="project-header">
+            <div class="project-icon">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link" aria-label="GitHub" id="proj3-github"><i class="fab fa-github"></i></a>
+              <a href="#" class="proj-link" aria-label="Live Demo" id="proj3-demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Library Management System</h3>
+          <p class="project-desc">
+            Python-based system for managing books, issue records and returns with a clean
+            terminal UI and file-based data persistence.
+          </p>
+          <div class="project-tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">OOP</span>
+            <span class="tech-tag">File I/O</span>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card" data-reveal data-delay="300" id="proj-quiz">
+          <div class="project-header">
+            <div class="project-icon">
+              <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link" aria-label="GitHub" id="proj4-github"><i class="fab fa-github"></i></a>
+              <a href="#" class="proj-link" aria-label="Live Demo" id="proj4-demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Quiz Application</h3>
+          <p class="project-desc">
+            Interactive quiz app featuring a countdown timer, score tracking system and a
+            user-friendly interface for engaging learning experiences.
+          </p>
+          <div class="project-tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Tkinter</span>
+            <span class="tech-tag">UI/UX</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== EDUCATION SECTION ======================== -->
+  <section id="education" class="education section">
+    <div class="container">
+      <div class="section-label" data-reveal>My Journey</div>
+      <h2 class="section-title" data-reveal>Education & <span class="gradient-text">Learning</span></h2>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+
+        <div class="timeline-item" data-reveal id="edu-galgotias">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div class="timeline-icon"><i class="fas fa-university"></i></div>
+              <div>
+                <div class="timeline-status current">Current Student</div>
+                <h3 class="timeline-title">Galgotias University</h3>
+              </div>
+            </div>
+            <p class="timeline-degree">B.Tech – Computer Science Engineering</p>
+            <p class="timeline-spec">Specialization: Artificial Intelligence & Machine Learning</p>
+            <div class="timeline-details">
+              <span><i class="fas fa-map-marker-alt"></i> Greater Noida, UP</span>
+              <span><i class="fas fa-calendar"></i> 2023 – 2027</span>
+            </div>
+            <div class="timeline-courses">
+              <span class="course-tag">Data Structures</span>
+              <span class="course-tag">Machine Learning</span>
+              <span class="course-tag">Deep Learning</span>
+              <span class="course-tag">Python Programming</span>
+              <span class="course-tag">Database Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item timeline-alt" data-reveal data-delay="150" id="edu-self">
+          <div class="timeline-dot">
+            <div class="timeline-dot-inner"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div class="timeline-icon"><i class="fas fa-laptop-code"></i></div>
+              <div>
+                <div class="timeline-status ongoing">Ongoing</div>
+                <h3 class="timeline-title">Self-Learning & Projects</h3>
+              </div>
+            </div>
+            <p class="timeline-degree">Online Courses & Practice Projects</p>
+            <p class="timeline-spec">AI, Web Dev, Python, Data Science</p>
+            <div class="timeline-details">
+              <span><i class="fas fa-globe"></i> Online Platforms</span>
+              <span><i class="fas fa-calendar"></i> 2023 – Present</span>
+            </div>
+            <div class="timeline-courses">
+              <span class="course-tag">Coursera</span>
+              <span class="course-tag">YouTube</span>
+              <span class="course-tag">GitHub Projects</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== ACHIEVEMENTS SECTION ======================== -->
+  <section id="achievements" class="achievements section">
+    <div class="container">
+      <div class="section-label" data-reveal>Milestones</div>
+      <h2 class="section-title" data-reveal>Achievements & <span class="gradient-text">Highlights</span></h2>
+
+      <div class="achievements-grid">
+
+        <div class="achievement-card" data-reveal id="ach-ieee">
+          <div class="ach-glow"></div>
+          <div class="ach-icon"><i class="fas fa-broadcast-tower"></i></div>
+          <div class="ach-number">IEEE</div>
+          <h3 class="ach-title">IEEE Volunteer</h3>
+          <p class="ach-desc">Active volunteer at IEEE Chapter, participating in tech events, workshops and knowledge-sharing sessions.</p>
+          <div class="ach-badge"><i class="fas fa-award"></i> Recognition</div>
+        </div>
+
+        <div class="achievement-card" data-reveal data-delay="100" id="ach-python">
+          <div class="ach-glow"></div>
+          <div class="ach-icon"><i class="fab fa-python"></i></div>
+          <div class="ach-number">100+</div>
+          <h3 class="ach-title">Python Learning Journey</h3>
+          <p class="ach-desc">Completed 100+ hours of Python programming practice covering DSA, automation and machine learning applications.</p>
+          <div class="ach-badge"><i class="fas fa-trophy"></i> Milestone</div>
+        </div>
+
+        <div class="achievement-card" data-reveal data-delay="200" id="ach-aiml">
+          <div class="ach-glow"></div>
+          <div class="ach-icon"><i class="fas fa-brain"></i></div>
+          <div class="ach-number">5+</div>
+          <h3 class="ach-title">AI & ML Exploration</h3>
+          <p class="ach-desc">Explored 5+ AI/ML domains including NLP, supervised learning, data analysis and model deployment.</p>
+          <div class="ach-badge"><i class="fas fa-star"></i> Expertise</div>
+        </div>
+
+        <div class="achievement-card" data-reveal data-delay="300" id="ach-dev">
+          <div class="ach-glow"></div>
+          <div class="ach-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="ach-number">∞</div>
+          <h3 class="ach-title">Continuous Skill Development</h3>
+          <p class="ach-desc">Committed to lifelong learning — continuously adding new skills in development, AI, and problem solving every day.</p>
+          <div class="ach-badge"><i class="fas fa-fire"></i> Growth</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT SECTION ======================== -->
+  <section id="contact" class="contact section">
+    <div class="container">
+      <div class="section-label" data-reveal>Get In Touch</div>
+      <h2 class="section-title" data-reveal>Let's Build Something <span class="gradient-text">Together</span></h2>
+      <p class="section-sub" data-reveal>Open to internships, collaborations and exciting project opportunities.</p>
+
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info" data-reveal>
+
+          <div class="contact-item" id="contact-email">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">Email</span>
+              <a href="mailto:shivamraghav@example.com" class="contact-value">shivamraghav@example.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item" id="contact-linkedin">
+            <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://linkedin.com/in/shivamraghav" target="_blank" rel="noopener" class="contact-value">linkedin.com/in/shivamraghav</a>
+            </div>
+          </div>
+
+          <div class="contact-item" id="contact-github">
+            <div class="contact-icon"><i class="fab fa-github"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/shivamraghav" target="_blank" rel="noopener" class="contact-value">github.com/shivamraghav</a>
+            </div>
+          </div>
+
+          <div class="contact-item" id="contact-instagram">
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">Instagram</span>
+              <a href="https://instagram.com/shivamraghav" target="_blank" rel="noopener" class="contact-value">@shivamraghav</a>
+            </div>
+          </div>
+
+          <div class="contact-item" id="contact-location">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-detail">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Noida, Uttar Pradesh, India</span>
+            </div>
+          </div>
+
+          <!-- Social Buttons -->
+          <div class="social-row">
+            <a href="https://github.com/shivamraghav" class="social-btn" target="_blank" rel="noopener" id="social-github" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/shivamraghav" class="social-btn" target="_blank" rel="noopener" id="social-linkedin" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://instagram.com/shivamraghav" class="social-btn" target="_blank" rel="noopener" id="social-instagram" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="mailto:shivamraghav@example.com" class="social-btn" id="social-email" aria-label="Email">
+              <i class="fas fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap" data-reveal data-delay="150">
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="form-name">Your Name</label>
+              <input type="text" id="form-name" name="name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="form-email">Your Email</label>
+              <input type="email" id="form-email" name="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="form-subject">Subject</label>
+              <input type="text" id="form-subject" name="subject" placeholder="Internship Opportunity" />
+            </div>
+            <div class="form-group">
+              <label for="form-message">Message</label>
+              <textarea id="form-message" name="message" rows="5" placeholder="Tell me about the opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="form-submit">
+              <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
+              <span class="btn-loader" style="display:none"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+            </button>
+            <div class="form-success" id="form-success" style="display:none">
+              <i class="fas fa-check-circle"></i> Message sent successfully! I'll get back to you soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="footer-bg-glow"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">SR</div>
+          <p class="footer-tagline">Building tomorrow's AI solutions, today.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://github.com/shivamraghav" target="_blank" rel="noopener" id="footer-github" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/shivamraghav" target="_blank" rel="noopener" id="footer-linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/shivamraghav" target="_blank" rel="noopener" id="footer-instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="mailto:shivamraghav@example.com" id="footer-email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Shivam Raghav. Designed &amp; Developed by <strong>Shivam Raghav</strong></p>
+        <p class="footer-domain">raghav.app</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
